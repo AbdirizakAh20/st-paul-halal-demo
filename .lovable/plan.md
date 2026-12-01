@@ -52,3 +52,8 @@ src/
 - Save leads to Lovable Cloud and notify the store.
 - AI chat widget answering only from `config/business.ts`.
 - Somali/Arabic language toggle.
+
+## Images
+- Generate generic photos only: dates, beef cubes, produce, spices, plus a generic grocery image for the hero.
+- No images of the storefront, building, store interior or staff.
+- Images live in one place in the code so real photos can replace them later.
