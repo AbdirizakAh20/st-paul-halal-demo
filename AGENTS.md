@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All business facts live in `src/config/business.ts`; components read from it. Why: one place to keep facts accurate, and the future AI chat answers from it.
+- Page sections are separate components in `src/components/sections`, layout pieces in `src/components/layout`. Why: build and review one section at a time.
+- Booking submissions will go through `src/lib/leads.ts` `submitLead()`. Why: swap the mock for a Lovable Cloud save later without touching the form.
+- Brand colors are tokens (`primary` deep green, `background` cream, `gold`) in `src/styles.css`. Why: consistent palette.

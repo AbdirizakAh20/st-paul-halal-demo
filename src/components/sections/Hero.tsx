@@ -10,8 +10,8 @@ export function Hero() {
         src={heroImg}
         alt=""
         fetchPriority="high"
-        width={1920}
-        height={1080}
+        width={1792}
+        height={1008}
         className="absolute inset-0 -z-10 size-full object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-hero-overlay" />
