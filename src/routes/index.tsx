@@ -2,6 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteNav } from "@/components/layout/SiteNav";
 import { StickyBookButton } from "@/components/layout/StickyBookButton";
 import { Hero } from "@/components/sections/Hero";
+import { MoneyTransfer } from "@/components/sections/MoneyTransfer";
+import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
+import { WhyShop } from "@/components/sections/WhyShop";
 
 const title = "St Paul Grocery & Halal Market — Halal Groceries & Money Transfers";
 const description =
@@ -27,6 +30,9 @@ function Index() {
       <SiteNav />
       <main>
         <Hero />
+        <MoneyTransfer />
+        <FeaturedProducts />
+        <WhyShop />
       </main>
       <StickyBookButton />
     </div>

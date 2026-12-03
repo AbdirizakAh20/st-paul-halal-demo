@@ -34,3 +34,4 @@ use the editor.
 - Page sections are separate components in `src/components/sections`, layout pieces in `src/components/layout`. Why: build and review one section at a time.
 - Booking submissions will go through `src/lib/leads.ts` `submitLead()`. Why: swap the mock for a Lovable Cloud save later without touching the form.
 - Brand colors are tokens (`primary` deep green, `background` cream, `gold`) in `src/styles.css`. Why: consistent palette.
+- Keep replaceable grocery image imports in `src/config/images.ts`. Why: real product photos can replace generic photos in one place.

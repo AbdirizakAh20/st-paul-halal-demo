@@ -17,11 +17,14 @@ export const business = {
   products: [
     { id: "dates", name: "Dates", price: "$8.99", unit: "per box" },
     { id: "beef-cubes", name: "Beef Cubes", price: "$10.00", unit: "per pound" },
+    { id: "produce", name: "Produce" },
+    { id: "spices", name: "Spices" },
   ],
   moneyTransfer: {
     provider: "Banana Pay",
     feePer: 3,
     perAmount: 50,
+    exampleAmount: 100,
     feeNote: "Ask in store for the exact fee on your amount.",
   },
   demoDisclaimer:
