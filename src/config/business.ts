@@ -13,11 +13,11 @@ export const business = {
   phone: { display: "(651) 603-8622", tel: "+16516038622" },
   hours: { summary: "Open daily, 9:00 AM – 9:00 PM", short: "Open daily 9 AM – 9 PM" },
   payments: ["SNAP/EBT", "Credit cards"],
-  sells: ["Halal meats", "Produce", "Spices", "International groceries"],
+  sells: ["Halal meats", "Rice and pantry staples", "Spices", "International groceries"],
   products: [
     { id: "dates", name: "Dates", price: "$8.99", unit: "per box" },
     { id: "beef-cubes", name: "Beef Cubes", price: "$10.00", unit: "per pound" },
-    { id: "produce", name: "Produce" },
+    { id: "rice", name: "Rice" },
     { id: "spices", name: "Spices" },
   ],
   moneyTransfer: {

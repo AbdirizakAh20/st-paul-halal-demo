@@ -26,7 +26,7 @@ export function Hero() {
             <span className="block text-gold">Sending Money Home Made Simple.</span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-primary-foreground/90 sm:text-xl">
-            Halal meats, fresh produce, spices and international groceries — plus in-store money
+            Halal meats, rice and pantry staples, spices and international groceries — plus in-store money
             transfers with {business.moneyTransfer.provider}. Book a time and we'll be ready for you.
           </p>
 

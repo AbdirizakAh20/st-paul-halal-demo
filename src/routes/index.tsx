@@ -8,7 +8,7 @@ import { WhyShop } from "@/components/sections/WhyShop";
 
 const title = "St Paul Grocery & Halal Market — Halal Groceries & Money Transfers";
 const description =
-  "Fresh halal meats, produce, spices and international groceries in St Paul, MN. Book an in-store Banana Pay money transfer appointment.";
+  "Fresh halal meats, rice and pantry staples, spices and international groceries in St Paul, MN. Book an in-store Banana Pay money transfer appointment.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
