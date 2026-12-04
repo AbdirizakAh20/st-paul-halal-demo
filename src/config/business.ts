@@ -12,7 +12,7 @@ export const business = {
   },
   phone: { display: "(651) 603-8622", tel: "+16516038622" },
   hours: { summary: "Open daily, 9:00 AM – 9:00 PM", short: "Open daily 9 AM – 9 PM" },
-  payments: ["SNAP/EBT", "Credit cards"],
+  payments: ["SNAP/EBT", "credit cards"],
   sells: ["Halal meats", "Rice and pantry staples", "Spices", "International groceries"],
   products: [
     { id: "dates", name: "Dates", price: "$8.99", unit: "per box" },
