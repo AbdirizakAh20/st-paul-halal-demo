@@ -200,7 +200,7 @@ export function BookingForm() {
             ) : (
               <p id="booking-time-help" className="mt-2 text-sm text-muted-foreground">
                 {selectedDate && availableSlots.length === 0
-                  ? "No more times today. Please choose another date."
+                  ? "No times left today — please choose another date."
                   : "Available every 30 minutes."}
               </p>
             )}
