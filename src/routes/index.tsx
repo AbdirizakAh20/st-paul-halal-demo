@@ -5,6 +5,8 @@ import { Hero } from "@/components/sections/Hero";
 import { MoneyTransfer } from "@/components/sections/MoneyTransfer";
 import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { WhyShop } from "@/components/sections/WhyShop";
+import { VisitUs } from "@/components/sections/VisitUs";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 
 const title = "St Paul Grocery & Halal Market — Halal Groceries & Money Transfers";
 const description =
@@ -33,7 +35,9 @@ function Index() {
         <MoneyTransfer />
         <FeaturedProducts />
         <WhyShop />
+        <VisitUs />
       </main>
+      <SiteFooter />
       <StickyBookButton />
     </div>
   );
