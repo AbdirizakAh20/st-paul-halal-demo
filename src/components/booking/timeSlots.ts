@@ -1,3 +1,5 @@
+import { business } from "@/config/business";
+
 export type TimeSlot = {
   value: string;
   label: string;
@@ -8,17 +10,23 @@ const LAST_SLOT_MINUTES = 20 * 60 + 30;
 const SLOT_INTERVAL_MINUTES = 30;
 
 export function getLocalDateKey(date = new Date()): string {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: business.hours.timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(date);
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  const day = parts.find((part) => part.type === "day")?.value;
   return `${year}-${month}-${day}`;
 }
 
 export function isValidDateString(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
 
-  const date = new Date(Number(value.slice(0, 4)), Number(value.slice(5, 7)) - 1, Number(value.slice(8, 10)));
-  return !Number.isNaN(date.getTime()) && getLocalDateKey(date) === value;
+  const date = new Date(Date.UTC(Number(value.slice(0, 4)), Number(value.slice(5, 7)) - 1, Number(value.slice(8, 10))));
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
 }
 
 export function formatTimeLabel(value: string): string {
@@ -35,17 +43,22 @@ export function getAvailableTimeSlots(dateString: string, now = new Date()): Tim
   const today = getLocalDateKey(now);
   if (dateString < today) return [];
 
+  const timeParts = new Intl.DateTimeFormat("en-US", {
+    timeZone: business.hours.timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const currentMinutes = Number(timeParts.find((part) => part.type === "hour")?.value) * 60
+    + Number(timeParts.find((part) => part.type === "minute")?.value);
+
   const slots: TimeSlot[] = [];
   for (let totalMinutes = OPEN_MINUTES; totalMinutes <= LAST_SLOT_MINUTES; totalMinutes += SLOT_INTERVAL_MINUTES) {
     const hour = Math.floor(totalMinutes / 60);
     const minute = totalMinutes % 60;
     const value = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
 
-    if (dateString === today) {
-      const slotDate = new Date(now);
-      slotDate.setHours(hour, minute, 0, 0);
-      if (slotDate <= now) continue;
-    }
+    if (dateString === today && totalMinutes <= currentMinutes) continue;
 
     slots.push({ value, label: formatTimeLabel(value) });
   }

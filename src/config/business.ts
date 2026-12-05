@@ -11,7 +11,7 @@ export const business = {
     full: "470 Lexington Pkwy N, St Paul, MN 55104",
   },
   phone: { display: "(651) 603-8622", tel: "+16516038622" },
-  hours: { summary: "Open daily, 9:00 AM – 9:00 PM", short: "Open daily 9 AM – 9 PM" },
+  hours: { summary: "Open daily, 9:00 AM – 9:00 PM", short: "Open daily 9 AM – 9 PM", timeZone: "America/Chicago" },
   payments: ["SNAP/EBT", "credit cards"],
   sells: ["Halal meats", "Rice and pantry staples", "Spices", "International groceries"],
   products: [

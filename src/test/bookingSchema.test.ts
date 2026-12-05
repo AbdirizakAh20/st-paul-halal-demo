@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { bookingSchema } from "@/components/booking/bookingSchema";
 import { getLocalDateKey } from "@/components/booking/timeSlots";
 
@@ -31,5 +31,16 @@ describe("Booking validation", () => {
 
   it("requires an appointment time", () => {
     expect(bookingSchema.safeParse({ ...validBooking, time: "" }).success).toBe(false);
+  });
+
+  it("accepts today in Chicago after UTC midnight and rejects yesterday", () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-05T00:30:00Z"));
+    try {
+      expect(bookingSchema.safeParse({ ...validBooking, date: "2026-12-04", time: "19:00" }).success).toBe(true);
+      expect(bookingSchema.safeParse({ ...validBooking, date: "2026-12-03", time: "19:00" }).success).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
