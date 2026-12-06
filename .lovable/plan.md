@@ -28,6 +28,7 @@ src/config/business.ts    unchanged; facts serialized into the request context s
 ```
 - Business facts: a shared facts module the function imports (copy of `config/business.ts` values in `supabase/functions/_shared/facts.ts`, with a test that both match), because Edge Functions can't import app code.
 - Limits: message ≤ 500 characters, last 10 messages sent as history, 20 messages per session (session id in sessionStorage, counted server-side), reply max ~300 tokens.
+- History: none; the conversation starts fresh on reload (only the session id for the limit is kept for the tab).
 - CORS: allow https://st-paul-halal-demo.vercel.app, https://st-paul-halal-demo.lovable.app and the Lovable preview domain only.
 - No Lovable Cloud, no Lovable AI gateway; the key lives only as a Supabase secret.
 - Existing page sections are not modified; only the widget is added to the page.
