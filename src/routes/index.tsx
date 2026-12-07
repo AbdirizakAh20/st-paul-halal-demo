@@ -10,7 +10,7 @@ import { BookingSection } from "@/components/sections/BookingSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 
-const title = "St Paul Grocery & Halal Market — Halal Groceries & Money Transfers";
+const title = "St Paul Grocery & Halal Market — Halal Meats & Money Transfers";
 const description =
   "Fresh halal meats, rice and pantry staples, spices and international groceries in St Paul, MN. Book an in-store Banana Pay money transfer appointment.";
 
