@@ -9,6 +9,10 @@ describe("chat assistant", () => {
     expect(prompt).toContain("sending $100 costs $6");
     expect(prompt).toContain("Ask in store for the exact fee on your amount.");
   });
+  it("answers pork or non-halal questions with the halal policy", () => {
+    expect(prompt).toContain("We do not sell pork. We specialize in halal meats.");
+    expect(prompt).toContain('If asked about pork or non-halal meat, reply with: "We do not sell pork. We specialize in halal meats."');
+  });
   it("uses the required fallback line", () => {
     expect(prompt).toContain("I'm not sure — please call us at (651) 603-8622.");
   });

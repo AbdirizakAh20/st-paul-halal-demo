@@ -5,7 +5,9 @@ type Props = { messages: ChatMessage[]; loading: boolean; error: string | null }
 
 export function ChatMessages({ messages, loading, error }: Props) {
   const endRef = useRef<HTMLDivElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView({ block: "end" }), [messages, loading, error]);
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "end" });
+  }, [messages, loading, error]);
 
   return (
     <div className="flex flex-col gap-3" aria-live="polite">

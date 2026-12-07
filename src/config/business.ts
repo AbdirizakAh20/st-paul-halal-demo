@@ -14,6 +14,7 @@ export const business = {
   hours: { summary: "Open daily, 9:00 AM – 9:00 PM", short: "Open daily 9 AM – 9 PM", timeZone: "America/Chicago" },
   payments: ["SNAP/EBT", "credit cards"],
   sells: ["Halal meats", "Rice and pantry staples", "Spices", "International groceries"],
+  halalPolicy: "We do not sell pork. We specialize in halal meats.",
   products: [
     { id: "dates", name: "Dates", price: "$8.99", unit: "per box" },
     { id: "beef-cubes", name: "Beef Cubes", price: "$10.00", unit: "per pound" },
