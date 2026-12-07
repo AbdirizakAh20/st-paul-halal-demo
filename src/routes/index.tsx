@@ -8,6 +8,7 @@ import { WhyShop } from "@/components/sections/WhyShop";
 import { VisitUs } from "@/components/sections/VisitUs";
 import { BookingSection } from "@/components/sections/BookingSection";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ChatWidget } from "@/components/chat/ChatWidget";
 
 const title = "St Paul Grocery & Halal Market — Halal Groceries & Money Transfers";
 const description =
@@ -41,6 +42,7 @@ function Index() {
       </main>
       <SiteFooter />
       <StickyBookButton />
+      <ChatWidget />
     </div>
   );
 }
