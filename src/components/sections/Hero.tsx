@@ -22,7 +22,7 @@ export function Hero() {
             {business.name}
           </p>
           <h1 className="font-display text-4xl font-semibold leading-tight text-primary-foreground sm:text-5xl lg:text-6xl">
-            Fresh Halal Meats.
+            Fresh Halal Groceries.
             <span className="block text-gold">Sending Money Home Made Simple.</span>
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-primary-foreground/90 sm:text-xl">

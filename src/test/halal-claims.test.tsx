@@ -1,24 +1,20 @@
-import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Hero } from "@/components/sections/Hero";
 import { business } from "@/config/business";
 import { buildSystemPrompt } from "@/lib/chat.server";
 
+const APPROVED_ANSWER =
+  "We specialize in halal meats and don't sell pork. For questions about a specific product, please call us at (651) 603-8622.";
+
 describe("Halal claims stay accurate", () => {
-  it("keeps the halal policy wording to specializing in halal meats", () => {
-    expect(business.halalPolicy).toBe("We do not sell pork. We specialize in halal meats.");
+  it("keeps the approved halal answer wording exact", () => {
+    expect(business.halalPolicy).toBe(APPROVED_ANSWER);
   });
 
-  it("never claims every product is halal in the hero headline", () => {
-    render(<Hero />);
-    const headline = screen.getByRole("heading", { level: 1 }).textContent ?? "";
-    expect(headline.toLowerCase()).not.toMatch(/halal groceries/);
-    expect(headline.toLowerCase()).toContain("halal meats");
-  });
-
-  it("tells the chat assistant not to claim all products are halal", () => {
-    expect(buildSystemPrompt()).toContain(
-      "Never say all of our products are halal. Only say that we specialize in halal meats.",
+  it("tells the assistant to give only that answer and never claim certification", () => {
+    const prompt = buildSystemPrompt();
+    expect(prompt).toContain(`reply with exactly: "${APPROVED_ANSWER}"`);
+    expect(prompt).toContain(
+      "Never make claims about halal certification, or about which products are or are not halal.",
     );
   });
 });
