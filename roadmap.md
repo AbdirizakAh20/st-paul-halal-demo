@@ -7,5 +7,5 @@
 # AI Chat Assistant
 - [x] Step 1: Chat server code + ANTHROPIC_API_KEY secret
 - [x] Step 2: Chat widget UI
-- [ ] Step 3: Booking inside chat
+- [x] Step 3: Booking inside chat
 - [ ] Step 4: Limits and polish (per-session message count)

@@ -29,7 +29,9 @@ function formatAppointmentDate(value: string): string {
   }).format(date);
 }
 
-export function BookingForm() {
+type BookingFormProps = { idPrefix?: string; compact?: boolean };
+
+export function BookingForm({ idPrefix = "booking", compact = false }: BookingFormProps = {}) {
   const [submitted, setSubmitted] = useState<BookingFormValues | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const {
@@ -103,63 +105,63 @@ export function BookingForm() {
     <form
       onSubmit={onSubmit}
       noValidate
-      className="rounded-lg border border-border bg-card p-5 shadow-sm sm:p-8"
+      className={compact ? "rounded-lg border border-border bg-card p-4" : "rounded-lg border border-border bg-card p-5 shadow-sm sm:p-8"}
       aria-label="Money transfer appointment form"
     >
       <fieldset disabled={isSubmitting} className="space-y-5">
         <div>
-          <Label htmlFor="booking-name" className="text-base font-semibold">
+          <Label htmlFor={`${idPrefix}-name`} className="text-base font-semibold">
             Name
           </Label>
           <Input
-            id="booking-name"
+            id={`${idPrefix}-name`}
             autoComplete="name"
             placeholder="Your full name"
             aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "booking-name-error" : undefined}
+            aria-describedby={errors.name ? `${idPrefix}-name-error` : undefined}
             className="mt-2 h-12 bg-card text-base md:text-base"
             {...register("name")}
           />
           {errors.name && (
-            <p id="booking-name-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+            <p id={`${idPrefix}-name-error`} role="alert" className="mt-2 text-sm font-medium text-destructive">
               {errors.name.message}
             </p>
           )}
         </div>
 
         <div>
-          <Label htmlFor="booking-phone" className="text-base font-semibold">
+          <Label htmlFor={`${idPrefix}-phone`} className="text-base font-semibold">
             Phone
           </Label>
           <Input
-            id="booking-phone"
+            id={`${idPrefix}-phone`}
             type="tel"
             inputMode="tel"
             autoComplete="tel"
             placeholder="(651) 555-0123"
             aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "booking-phone-error" : undefined}
+            aria-describedby={errors.phone ? `${idPrefix}-phone-error` : undefined}
             className="mt-2 h-12 bg-card text-base md:text-base"
             {...register("phone")}
           />
           {errors.phone && (
-            <p id="booking-phone-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+            <p id={`${idPrefix}-phone-error`} role="alert" className="mt-2 text-sm font-medium text-destructive">
               {errors.phone.message}
             </p>
           )}
         </div>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className={compact ? "grid gap-5" : "grid gap-5 sm:grid-cols-2"}>
           <div>
-            <Label htmlFor="booking-date" className="text-base font-semibold">
+            <Label htmlFor={`${idPrefix}-date`} className="text-base font-semibold">
               Date
             </Label>
             <Input
-              id="booking-date"
+              id={`${idPrefix}-date`}
               type="date"
               min={getLocalDateKey()}
               aria-invalid={Boolean(errors.date)}
-              aria-describedby={errors.date ? "booking-date-error" : undefined}
+              aria-describedby={errors.date ? `${idPrefix}-date-error` : undefined}
               className="mt-2 h-12 bg-card text-base md:text-base"
               {...dateRegistration}
               onChange={(event) => {
@@ -168,20 +170,20 @@ export function BookingForm() {
               }}
             />
             {errors.date && (
-              <p id="booking-date-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+              <p id={`${idPrefix}-date-error`} role="alert" className="mt-2 text-sm font-medium text-destructive">
                 {errors.date.message}
               </p>
             )}
           </div>
 
           <div>
-            <Label htmlFor="booking-time" className="text-base font-semibold">
+            <Label htmlFor={`${idPrefix}-time`} className="text-base font-semibold">
               Time
             </Label>
             <select
-              id="booking-time"
+              id={`${idPrefix}-time`}
               aria-invalid={Boolean(errors.time)}
-              aria-describedby={errors.time ? "booking-time-error" : "booking-time-help"}
+              aria-describedby={errors.time ? `${idPrefix}-time-error` : `${idPrefix}-time-help`}
               className="mt-2 flex h-12 w-full rounded-md border border-input bg-card px-3 py-1 text-base shadow-sm transition-colors focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
               disabled={!selectedDate || availableSlots.length === 0 || isSubmitting}
               {...register("time")}
@@ -194,11 +196,11 @@ export function BookingForm() {
               ))}
             </select>
             {errors.time ? (
-              <p id="booking-time-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+              <p id={`${idPrefix}-time-error`} role="alert" className="mt-2 text-sm font-medium text-destructive">
                 {errors.time.message}
               </p>
             ) : (
-              <p id="booking-time-help" className="mt-2 text-sm text-muted-foreground">
+              <p id={`${idPrefix}-time-help`} className="mt-2 text-sm text-muted-foreground">
                 {selectedDate && availableSlots.length === 0
                   ? "No times left today — please choose another date."
                   : "Available every 30 minutes."}
@@ -208,25 +210,25 @@ export function BookingForm() {
         </div>
 
         <div>
-          <Label htmlFor="booking-note" className="text-base font-semibold">
+          <Label htmlFor={`${idPrefix}-note`} className="text-base font-semibold">
             Note <span className="font-normal text-muted-foreground">(optional)</span>
           </Label>
           <Textarea
-            id="booking-note"
-            rows={4}
+            id={`${idPrefix}-note`}
+            rows={compact ? 2 : 4}
             maxLength={500}
             placeholder="Anything you'd like us to know"
             aria-invalid={Boolean(errors.note)}
-            aria-describedby={errors.note ? "booking-note-error" : "booking-note-help"}
+            aria-describedby={errors.note ? `${idPrefix}-note-error` : `${idPrefix}-note-help`}
             className="mt-2 bg-card text-base md:text-base"
             {...register("note")}
           />
           {errors.note ? (
-            <p id="booking-note-error" role="alert" className="mt-2 text-sm font-medium text-destructive">
+            <p id={`${idPrefix}-note-error`} role="alert" className="mt-2 text-sm font-medium text-destructive">
               {errors.note.message}
             </p>
           ) : (
-            <p id="booking-note-help" className="mt-2 text-sm text-muted-foreground">
+            <p id={`${idPrefix}-note-help`} className="mt-2 text-sm text-muted-foreground">
               Please don’t include financial or ID details.
             </p>
           )}

@@ -2,12 +2,13 @@ import { useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { BOOKING_ANCHOR, business } from "@/config/business";
+import { business } from "@/config/business";
 import { sendChatMessage } from "@/lib/chat.functions";
 import type { ChatMessage } from "@/lib/chat.server";
 import { MAX_HISTORY, MAX_MESSAGE_CHARS } from "@/lib/chatSchema";
 import { ChatMessages } from "./ChatMessages";
 import { SuggestedChips } from "./SuggestedChips";
+import { ChatBookingForm } from "./ChatBookingForm";
 
 const CHIPS = ["What are your hours?", "How much is the transfer fee?", "Do you take SNAP/EBT?"];
 const UNAVAILABLE = `Chat is unavailable — please call ${business.phone.display}.`;
@@ -24,6 +25,7 @@ export function ChatWidget() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showBooking, setShowBooking] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
 
   async function ask(text: string) {
     const content = text.trim().slice(0, MAX_MESSAGE_CHARS);
@@ -83,11 +85,12 @@ export function ChatWidget() {
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         <ChatMessages messages={messages} loading={loading} error={error} />
         {messages.length === 1 && <SuggestedChips chips={CHIPS} disabled={loading} onPick={(c) => void ask(c)} />}
+        {bookingOpen && <ChatBookingForm />}
       </div>
 
       <div className="space-y-2 border-t border-border p-3">
-        <Button asChild variant={showBooking ? "gold" : "outline"} size="lg" className="w-full">
-          <a href={`#${BOOKING_ANCHOR}`} onClick={() => setOpen(false)}>Book an appointment</a>
+        <Button type="button" variant={showBooking ? "gold" : "outline"} size="lg" className="w-full" onClick={() => setBookingOpen((v) => !v)}>
+          {bookingOpen ? "Hide booking form" : "Book an appointment"}
         </Button>
         <form onSubmit={onSubmit} className="flex gap-2">
           <label htmlFor="chat-input" className="sr-only">Your message</label>
