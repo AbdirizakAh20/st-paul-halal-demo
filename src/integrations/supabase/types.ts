@@ -14,13 +14,37 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      chat_sessions: {
+        Row: {
+          created_at: string
+          message_count: number
+          session_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          message_count?: number
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          message_count?: number
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      increment_chat_session: {
+        Args: { _limit: number; _session_id: string }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never

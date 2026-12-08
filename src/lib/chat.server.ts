@@ -4,7 +4,7 @@ export const CHAT_MODEL = "claude-haiku-4-5";
 export const MAX_REPLY_TOKENS = 300;
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
-export type ChatResult = { ok: true; reply: string; showBooking: boolean } | { ok: false; error: string };
+export type ChatResult = { ok: true; reply: string; showBooking: boolean } | { ok: false; error: "unavailable" | "limit" };
 
 const fallback = `I'm not sure — please call us at ${business.phone.display}.`;
 

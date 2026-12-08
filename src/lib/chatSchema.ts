@@ -2,8 +2,10 @@ import { z } from "zod";
 
 export const MAX_MESSAGE_CHARS = 500;
 export const MAX_HISTORY = 10;
+export const MAX_SESSION_MESSAGES = 20;
 
 export const chatInputSchema = z.object({
+  sessionId: z.string().uuid(),
   messages: z
     .array(
       z.object({

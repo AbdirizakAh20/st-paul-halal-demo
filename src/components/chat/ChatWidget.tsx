@@ -6,11 +6,22 @@ import { business } from "@/config/business";
 import { sendChatMessage } from "@/lib/chat.functions";
 import type { ChatMessage } from "@/lib/chat.server";
 import { MAX_HISTORY, MAX_MESSAGE_CHARS } from "@/lib/chatSchema";
+
+function getSessionId(): string {
+  const key = "chat-session-id";
+  let id = sessionStorage.getItem(key);
+  if (!id) {
+    id = crypto.randomUUID();
+    sessionStorage.setItem(key, id);
+  }
+  return id;
+}
 import { ChatMessages } from "./ChatMessages";
 import { SuggestedChips } from "./SuggestedChips";
 import { ChatBookingForm } from "./ChatBookingForm";
 
 const CHIPS = ["What are your hours?", "How much is the transfer fee?", "Do you take SNAP/EBT?"];
+const LIMIT = `You've reached the chat limit for this visit — please call ${business.phone.display} or book below.`;
 const UNAVAILABLE = `Chat is unavailable — please call ${business.phone.display}.`;
 const GREETING: ChatMessage = {
   role: "assistant",
@@ -26,10 +37,11 @@ export function ChatWidget() {
   const [error, setError] = useState<string | null>(null);
   const [showBooking, setShowBooking] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
+  const [limitReached, setLimitReached] = useState(false);
 
   async function ask(text: string) {
     const content = text.trim().slice(0, MAX_MESSAGE_CHARS);
-    if (!content || loading) return;
+    if (!content || loading || limitReached) return;
     const next = [...messages, { role: "user" as const, content }];
     setMessages(next);
     setInput("");
@@ -39,11 +51,14 @@ export function ChatWidget() {
       // Server needs the history to start with a visitor message.
       let history = next.slice(-MAX_HISTORY);
       while (history[0]?.role !== "user") history = history.slice(1);
-      const res = await send({ data: { messages: history } });
+      const res = await send({ data: { sessionId: getSessionId(), messages: history } });
       if (res.ok) {
         setMessages((m) => [...m, { role: "assistant", content: res.reply }]);
         if (res.showBooking) setShowBooking(true);
-      } else setError(UNAVAILABLE);
+      } else {
+        setError(res.error === "limit" ? LIMIT : UNAVAILABLE);
+        if (res.error === "limit") setLimitReached(true);
+      }
     } catch {
       setError(UNAVAILABLE);
     } finally {
@@ -99,10 +114,11 @@ export function ChatWidget() {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             maxLength={MAX_MESSAGE_CHARS}
+            disabled={limitReached}
             placeholder="Type your question…"
             className="h-12 min-w-0 flex-1 rounded-xl border border-input bg-background px-4 text-base outline-hidden focus:ring-2 focus:ring-ring"
           />
-          <Button type="submit" size="icon" aria-label="Send" disabled={loading || !input.trim()} className="size-12">
+          <Button type="submit" size="icon" aria-label="Send" disabled={loading || limitReached || !input.trim()} className="size-12">
             <Send />
           </Button>
         </form>

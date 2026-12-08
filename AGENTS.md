@@ -36,3 +36,4 @@ use the editor.
 - Brand colors are tokens (`primary` deep green, `background` cream, `gold`) in `src/styles.css`. Why: consistent palette.
 - Keep replaceable grocery image imports in `src/config/images.ts`. Why: real product photos can replace generic photos in one place.
 - AI chat runs in a TanStack server function (`src/lib/chat.functions.ts` → `chat.server.ts`) calling Anthropic with `ANTHROPIC_API_KEY`; the system prompt is built from `src/config/business.ts`. Why: new Supabase Edge Functions are blocked on this stack, and one facts source keeps answers accurate.
+- Chat session cap is counted server-side in the `chat_sessions` table via the service-role-only `increment_chat_session` RPC (`src/lib/chatLimit.server.ts`); the table intentionally has no RLS policies. Why: a browser-only count could be bypassed.
