@@ -5,6 +5,7 @@ import { getLocalDateKey } from "@/components/booking/timeSlots";
 import { submitLead } from "@/lib/leads";
 
 vi.mock("@/lib/leads", () => ({ submitLead: vi.fn() }));
+vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 
 const mockedSubmitLead = vi.mocked(submitLead);
 
@@ -26,9 +27,9 @@ describe("Booking form submission states", () => {
   it("shows loading and then the selected appointment on success", async () => {
     let finishSubmission: (() => void) | undefined;
     mockedSubmitLead.mockReturnValue(
-      new Promise<void>((resolve) => {
-        finishSubmission = resolve;
-      }),
+      new Promise((resolve) => {
+        finishSubmission = () => resolve({ ok: true });
+      }) as never,
     );
     render(<BookingForm />);
     fillValidForm();
@@ -40,7 +41,10 @@ describe("Booking form submission states", () => {
 
     expect(await screen.findByRole("heading", { name: "Your demo booking is ready" })).toBeInTheDocument();
     expect(screen.getByText(/at 9:00 AM/)).toBeInTheDocument();
-    expect(screen.getByText("Demo only: this booking was not sent to the store.")).toBeInTheDocument();
+    expect(screen.getByText(/Request received\. This is a demo site — to make sure your appointment is set, please call/)).toHaveTextContent(
+      "Request received. This is a demo site — to make sure your appointment is set, please call (651) 603-8622.",
+    );
+    expect(mockedSubmitLead).toHaveBeenCalledWith({ data: expect.objectContaining({ source: "main form" }) });
   });
 
   it("shows an error and allows another attempt when submission fails", async () => {
@@ -50,7 +54,7 @@ describe("Booking form submission states", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Book Appointment" }));
 
-    expect(await screen.findByRole("alert")).toHaveTextContent("We couldn’t complete this demo booking.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("We couldn’t save your request. Please try again or call (651) 603-8622.");
     expect(screen.getByRole("button", { name: "Book Appointment" })).toBeEnabled();
     expect(mockedSubmitLead).toHaveBeenCalledTimes(1);
   });

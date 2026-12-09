@@ -36,6 +36,46 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          appointment_date: string
+          appointment_time: string
+          created_at: string
+          full_name: string
+          id: string
+          note: string | null
+          phone: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          appointment_date: string
+          appointment_time: string
+          created_at?: string
+          full_name: string
+          id?: string
+          note?: string | null
+          phone: string
+          source: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          appointment_date?: string
+          appointment_time?: string
+          created_at?: string
+          full_name?: string
+          id?: string
+          note?: string | null
+          phone?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -44,6 +84,18 @@ export type Database = {
       increment_chat_session: {
         Args: { _limit: number; _session_id: string }
         Returns: number
+      }
+      insert_lead_limited: {
+        Args: {
+          _appointment_date: string
+          _appointment_time: string
+          _daily_limit: number
+          _full_name: string
+          _note: string
+          _phone: string
+          _source: string
+        }
+        Returns: string
       }
     }
     Enums: {

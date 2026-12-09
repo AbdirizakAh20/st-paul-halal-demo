@@ -2,13 +2,15 @@ import { useMemo, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarCheck, CheckCircle2, LoaderCircle, Phone } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { business } from "@/config/business";
 import { submitLead } from "@/lib/leads";
-import { bookingSchema, type BookingFormValues } from "./bookingSchema";
+import type { LeadSource } from "@/lib/leadSchema";
+import { bookingSchema, SENSITIVE_NOTE_MESSAGE, type BookingFormValues } from "./bookingSchema";
 import { formatTimeLabel, getAvailableTimeSlots, getLocalDateKey } from "./timeSlots";
 
 const defaultValues: BookingFormValues = {
@@ -29,9 +31,10 @@ function formatAppointmentDate(value: string): string {
   }).format(date);
 }
 
-type BookingFormProps = { idPrefix?: string; compact?: boolean };
+type BookingFormProps = { idPrefix?: string; compact?: boolean; source?: LeadSource };
 
-export function BookingForm({ idPrefix = "booking", compact = false }: BookingFormProps = {}) {
+export function BookingForm({ idPrefix = "booking", compact = false, source = "main form" }: BookingFormProps = {}) {
+  const saveLead = useServerFn(submitLead);
   const [submitted, setSubmitted] = useState<BookingFormValues | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const {
@@ -59,11 +62,20 @@ export function BookingForm({ idPrefix = "booking", compact = false }: BookingFo
       return;
     }
 
+    const failMessage = `We couldn’t save your request. Please try again or call ${business.phone.display}.`;
     try {
-      await submitLead(values);
-      setSubmitted(values);
+      const result = await saveLead({ data: { ...values, source } });
+      if (result.ok) return setSubmitted(values);
+      if (result.error === "note") return setError("note", { type: "validate", message: SENSITIVE_NOTE_MESSAGE });
+      if (result.error === "limit") {
+        return setSubmitError(`This phone number has reached today’s request limit. Please call ${business.phone.display}.`);
+      }
+      if (result.error === "invalid") {
+        return setSubmitError(`Please check your details and choose an available time, or call ${business.phone.display}.`);
+      }
+      setSubmitError(failMessage);
     } catch {
-      setSubmitError(`We couldn’t complete this demo booking. Please try again or call ${business.phone.display}.`);
+      setSubmitError(failMessage);
     }
   });
 
@@ -76,7 +88,8 @@ export function BookingForm({ idPrefix = "booking", compact = false }: BookingFo
           {formatAppointmentDate(submitted.date)} at {formatTimeLabel(submitted.time)}
         </p>
         <p className="mt-4 rounded-md bg-secondary p-4 font-semibold text-secondary-foreground">
-          Demo only: this booking was not sent to the store.
+          Request received. This is a demo site — to make sure your appointment is set, please call{" "}
+          {business.phone.display}.
         </p>
         <p className="mt-5 text-lg text-muted-foreground">
           For a real appointment or to change your time, call{" "}
@@ -239,7 +252,6 @@ export function BookingForm({ idPrefix = "booking", compact = false }: BookingFo
         <p className="font-semibold">We only need your name and phone.</p>
         <p className="mt-1">No bank, card or ID details are collected online.</p>
       </div>
-      <p className="mt-4 text-base font-semibold text-primary">Demo: bookings are not sent to the store yet.</p>
 
       {submitError && (
         <p role="alert" className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 p-4 text-base font-medium text-destructive">
