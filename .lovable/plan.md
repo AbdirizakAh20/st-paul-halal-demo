@@ -4,10 +4,9 @@
 
 Save valid requests from both the main booking form and the in-chat booking form into one private `leads` table. Keep the current layout, fields, Central-time slots, chat behavior, and footer disclaimer unchanged.
 
-Two choices are awaiting your answers:
+The repeat-submission limit is confirmed: **3 requests per phone number per Central-time day**.
 
-- Whether to allow **3 requests per phone number per Central-time day**, or apply no repeat-submission limit.
-- Whether to **reject optional notes that appear to contain sensitive financial/ID details**, or keep the existing warning without automatic screening.
+One choice is still awaiting your answer: whether to **reject optional notes that appear to contain sensitive financial/ID details**, or keep the existing warning without automatic screening.
 
 ## Saving flow
 
@@ -16,7 +15,7 @@ Main form ───────┐
                  ├─> submitLead server function ─> strict server validation
 Chat form ───────┘            │
                               ├─> service-role-only save to private leads table
-                              ├─> optional per-phone daily limit
+                              ├─> 3-per-phone Central-time daily limit
                               └─> success, limit, or save-failure result
 ```
 
@@ -43,10 +42,10 @@ Database protections:
 
 - Enable Row Level Security and create **no public policies**.
 - Grant table access only to `service_role`; do not grant direct access to `anon` or `authenticated`.
-- Add a service-role-only save function. If the daily cap is approved, it checks and inserts atomically so simultaneous requests cannot bypass the cap.
+- Add a service-role-only save function that checks the daily cap and inserts atomically so simultaneous requests cannot bypass it.
 - Revoke execution of that function from `public`, `anon`, and `authenticated`.
 
-If approved, the repeat limit counts saved requests by normalized phone number and `created_at` in `America/Chicago`, independently of the appointment date. It is basic abuse reduction, not complete spam protection: different phone numbers can bypass it, and people sharing a number share the allowance.
+The repeat limit counts saved requests by normalized phone number and `created_at` in `America/Chicago`, independently of the appointment date. It is basic abuse reduction, not complete spam protection: different phone numbers can bypass it, and people sharing a number share the allowance.
 
 ### 2. Replace the mock with a validated server save
 
@@ -72,7 +71,7 @@ No new environment variables or secrets are needed.
   **“Request received. This is a demo site — to make sure your appointment is set, please call (651) 603-8622.”**
 
 - On save failure, show a clear retry-or-call message containing **(651) 603-8622**.
-- If the daily cap is approved and reached, explain that the phone number has reached its daily request limit and show the same phone number.
+- When the daily cap is reached, explain that the phone number has reached its daily request limit and show the same phone number.
 - Preserve loading, retry, validation, mobile, and in-chat behavior.
 - Leave the footer disclaimer and all unrelated page content unchanged.
 
@@ -83,7 +82,7 @@ Add focused tests for:
 - Server rejection of invalid names, non-10-digit phones, past dates, unavailable times, unexpected fields, and invalid sources.
 - Phone normalization and exact `"main form"` / `"chat"` source values.
 - The approved note-handling behavior.
-- If enabled: three same-phone requests in one Central day are allowed and the fourth is rejected.
+- Three same-phone requests in one Central day are allowed and the fourth is rejected.
 - Exact success and failure messages, including the store phone number.
 
 Then verify with real preview submissions:
