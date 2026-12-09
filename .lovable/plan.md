@@ -6,7 +6,7 @@ Save valid requests from both the main booking form and the in-chat booking form
 
 The repeat-submission limit is confirmed: **3 requests per phone number per Central-time day**.
 
-One choice is still awaiting your answer: whether to **reject optional notes that appear to contain sensitive financial/ID details**, or keep the existing warning without automatic screening.
+The optional-note check is also confirmed: reject a Social Security number pattern such as `123-45-6789` or any run of 13 or more digits, while allowing normal 10-digit phone numbers.
 
 ## Saving flow
 
@@ -56,7 +56,7 @@ Replace the mock `submitLead` in `src/lib/leads.ts` with a TanStack server funct
 - Rejects unexpected fields rather than silently accepting additional data.
 - Uses the existing generated server-side Supabase admin client only inside the server handler.
 - Stores only validated fields; no bank, card, ID, or transfer-amount columns are added.
-- Handles the optional note according to your pending choice above.
+- Rejects optional notes containing a Social Security number pattern (`123-45-6789` style) or 13+ consecutive digits, without saving them; normal 10-digit phone numbers remain allowed.
 - Returns safe success/limit/failure results without exposing database or provider errors to visitors.
 
 No new environment variables or secrets are needed.
@@ -71,6 +71,7 @@ No new environment variables or secrets are needed.
   **“Request received. This is a demo site — to make sure your appointment is set, please call (651) 603-8622.”**
 
 - On save failure, show a clear retry-or-call message containing **(651) 603-8622**.
+- When the note check matches, show exactly: **“Please remove financial or ID details from your note.”**
 - When the daily cap is reached, explain that the phone number has reached its daily request limit and show the same phone number.
 - Preserve loading, retry, validation, mobile, and in-chat behavior.
 - Leave the footer disclaimer and all unrelated page content unchanged.
@@ -81,7 +82,7 @@ Add focused tests for:
 
 - Server rejection of invalid names, non-10-digit phones, past dates, unavailable times, unexpected fields, and invalid sources.
 - Phone normalization and exact `"main form"` / `"chat"` source values.
-- The approved note-handling behavior.
+- Rejection of SSN patterns and 13+ digit runs, acceptance of normal 10-digit phone numbers in notes, and the exact note-error message.
 - Three same-phone requests in one Central day are allowed and the fourth is rejected.
 - Exact success and failure messages, including the store phone number.
 
