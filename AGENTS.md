@@ -41,3 +41,4 @@ use the editor.
 - `leads` and `chat_sessions` grant nothing to anon/authenticated (service_role only). Why: a second layer behind RLS.
 - Booking leads save via `submitLead` (`src/lib/leads.functions.ts` → `leads.server.ts`) calling the service-role-only `insert_lead_limited` RPC, which enforces the per-phone Central-day cap atomically; `leads` has RLS with no policies. Why: visitors must never touch leads directly and the cap can't be raced.
 - Saved leads trigger a bounded, awaited Resend notification through `leadNotify.server.ts`, using server-only configuration and the saved ID for idempotency; notification errors never change booking success. Why: send alerts only for persisted requests without losing successful bookings when email fails.
+- Old `chat_sessions` rows (>24h by created_at) are deleted by the hourly SQL-only pg_cron job `delete-old-chat-sessions`. Why: keep stored chat history short-lived.
