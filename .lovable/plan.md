@@ -5,11 +5,11 @@ Send the store owner one Resend email after a new lead is successfully saved thr
 
 No changes to the forms, page content, footer, validation, daily request limit, or database schema. No implementation code will be written until this plan is approved.
 
-## Setup and one clarification
+## Confirmed setup
 - `RESEND_API_KEY` and `LEAD_NOTIFY_EMAIL` have been saved through the secure secrets form. Their values are not exposed in chat or code.
 - Use the requested plain server secret rather than linking a Resend connector; call Resend directly from server-only code.
 - Sender: `onboarding@resend.dev`.
-- **Resend restriction:** this sender only delivers to the Resend account owner’s verified email address. Confirm that this is the store owner’s notification address. If not, delivery needs a verified sending domain and a different sender; hold live delivery until that choice is resolved.
+- **Recipient confirmed:** the store owner’s notification address is the Resend account owner’s verified email address, satisfying the restriction for `onboarding@resend.dev`. No further clarification is needed.
 - If this change is also deployed to Vercel, configure both variables there securely and redeploy. Lovable’s saved secrets do not configure Vercel.
 
 ## Step 1 — Add the server-only email helper
@@ -56,7 +56,7 @@ Test concrete behavior with mocked saving and Resend calls:
 Run these tests and the existing lead-validation and booking-form tests.
 
 ## Step 4 — Verify both forms and stop
-Once the recipient restriction is resolved:
+With the confirmed recipient:
 
 1. Submit one clearly marked test appointment through the main form and one through the chat form.
 2. Confirm both private lead rows were saved with their correct sources and both forms show their existing success state.
