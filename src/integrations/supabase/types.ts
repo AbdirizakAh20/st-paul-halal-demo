@@ -17,6 +17,7 @@ export type Database = {
       chat_sessions: {
         Row: {
           created_at: string
+          history: NonNullable<Json>
           message_count: number
           session_id: string
           updated_at: string
@@ -24,12 +25,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          history?: NonNullable<Json>
           message_count?: number
           session_id: string
           updated_at?: string
         }
         Update: {
           created_at?: string
+          history?: NonNullable<Json>
           message_count?: number
           session_id?: string
           updated_at?: string

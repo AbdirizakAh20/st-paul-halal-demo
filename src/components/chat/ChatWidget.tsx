@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { business } from "@/config/business";
 import { sendChatMessage } from "@/lib/chat.functions";
 import type { ChatMessage } from "@/lib/chat.server";
-import { MAX_HISTORY, MAX_MESSAGE_CHARS } from "@/lib/chatSchema";
+import { MAX_MESSAGE_CHARS } from "@/lib/chatSchema";
 
 function getSessionId(): string {
   const key = "chat-session-id";
@@ -48,10 +48,7 @@ export function ChatWidget() {
     setError(null);
     setLoading(true);
     try {
-      // Server needs the history to start with a visitor message.
-      let history = next.slice(-MAX_HISTORY);
-      while (history[0]?.role !== "user") history = history.slice(1);
-      const res = await send({ data: { sessionId: getSessionId(), messages: history } });
+      const res = await send({ data: { sessionId: getSessionId(), message: content } });
       if (res.ok) {
         setMessages((m) => [...m, { role: "assistant", content: res.reply }]);
         if (res.showBooking) setShowBooking(true);
