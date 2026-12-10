@@ -11,7 +11,7 @@
 - [x] Server-only Resend helper and post-save notification
 - [x] Focused notification and booking regression tests (44 total tests passed)
 - [x] Verify both forms save successfully and remove identified test leads
-- [ ] Confirm owner received both test emails; blocked on owner confirmation because the sending-only Resend key cannot read delivery records
+- [x] Confirm owner received both test emails (main form and chat)
 
 # AI Chat Assistant
 - [x] Step 1: Chat server code + ANTHROPIC_API_KEY secret
