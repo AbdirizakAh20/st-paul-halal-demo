@@ -1,5 +1,11 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
-import { DAILY_LEADS_PER_PHONE, normalizePhone, type LeadInput, type LeadResult } from "./leadSchema";
+import {
+  DAILY_LEADS_PER_PHONE,
+  normalizePhone,
+  type LeadInput,
+  type LeadResult,
+} from "./leadSchema";
+import { notifyLead } from "./leadNotify.server";
 
 // Atomic insert with the per-phone Central-day cap; null id means the cap was reached.
 export async function saveLead(v: LeadInput): Promise<LeadResult> {
@@ -16,5 +22,12 @@ export async function saveLead(v: LeadInput): Promise<LeadResult> {
     console.error("Lead save failed", error.message);
     return { ok: false, error: "failed" };
   }
-  return data ? { ok: true } : { ok: false, error: "limit" };
+  if (!data) return { ok: false, error: "limit" };
+  try {
+    await notifyLead(v, data);
+  } catch {
+    // Even an unexpected notification failure must not undo a saved booking.
+    console.error("Lead notification failed: unexpected error");
+  }
+  return { ok: true };
 }

@@ -7,6 +7,11 @@
 # Save booking leads
 - [x] Leads table, server save with validation, note check, 3-per-phone daily limit, new messages
 
+# Lead email alerts
+- [x] Server-only Resend helper and post-save notification
+- [ ] Focused notification and booking regression tests
+- [ ] Verify both forms, Resend delivery records, and clean up test leads
+
 # AI Chat Assistant
 - [x] Step 1: Chat server code + ANTHROPIC_API_KEY secret
 - [x] Step 2: Chat widget UI
